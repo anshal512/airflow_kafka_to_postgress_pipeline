@@ -24,7 +24,7 @@ def produce_avro_to_kafka(avro_file):
         records = [record for record in reader]
         reader.close()
 
-    print(f"📦 Loaded {len(records)} records")
+    print(f" Loaded {len(records)} records")
 
     for record in records:
         bytes_writer = io.BytesIO()
@@ -33,13 +33,13 @@ def produce_avro_to_kafka(avro_file):
         writer.write(record, encoder)
         raw_bytes = bytes_writer.getvalue()
 
-        print(f"📤 Sending record: {record}")
+        print(f" Sending record: {record}")
         producer.send(KAFKA_TOPIC, raw_bytes)
         time.sleep(0.05)
 
     producer.flush()
     producer.close()
-    print("✅ Finished sending Avro data")
+    print(" Finished sending Avro data")
 
 
 if __name__ == "__main__":

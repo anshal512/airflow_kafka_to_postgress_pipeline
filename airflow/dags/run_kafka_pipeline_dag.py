@@ -20,7 +20,7 @@ with DAG(
     produce_task = BashOperator(
         task_id="run_producer",
         bash_command="""
-        echo "🔥 STARTING PRODUCER at $(date)"
+        echo " STARTING PRODUCER at $(date)"
         ls -l /opt/airflow/scripts
         echo "Running: producer_avro_to_kafka.py"
         python /opt/airflow/scripts/producer_avro_to_kafka.py
@@ -35,7 +35,7 @@ with DAG(
     consume_task = BashOperator(
         task_id="run_consumer",
         bash_command="""
-        echo "🔥 STARTING CONSUMER at $(date)"
+        echo " STARTING CONSUMER at $(date)"
         ls -l /opt/airflow/scripts
         echo "Running: consumer_kafka_to_postgres.py"
         python /opt/airflow/scripts/consumer_kafka_to_postgres.py

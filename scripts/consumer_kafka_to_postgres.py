@@ -24,14 +24,14 @@ DB_CONFIG = {
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 AVRO_FILE_PATH = os.path.join(BASE_DIR, "sales_chunk.avro")
 
-print(f"🔎 Loading schema from: {AVRO_FILE_PATH}")
+print(f" Loading schema from: {AVRO_FILE_PATH}")
 
 # Load schema from avro file
 with open(AVRO_FILE_PATH, "rb") as f:
     reader = avro.datafile.DataFileReader(f, avro.io.DatumReader())
     SCHEMA = reader.datum_reader.writer_schema
     reader.close()
-print("✅ Schema loaded successfully")
+print(" Schema loaded successfully")
 
 
 # Connect to Postgres
@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS sales (
 );
 """)
 conn.commit()
-print("✅ Table ready")
+print(" Table ready")
 
 
 def decode_avro_message(message_bytes):
@@ -60,7 +60,7 @@ def decode_avro_message(message_bytes):
         reader = avro.io.DatumReader(SCHEMA)
         return reader.read(decoder)
     except Exception as e:
-        print(f"⚠️ Decode error: {e}")
+        print(f" Decode error: {e}")
         return None
 
 
@@ -78,10 +78,10 @@ def insert_into_postgres(record):
             record.get("order_date")
         ))
         conn.commit()
-        print(f"✅ Inserted: {record}")
+        print(f" Inserted: {record}")
     except Exception as e:
         conn.rollback()
-        print(f"❌ DB Insert Error: {e}")
+        print(f" DB Insert Error: {e}")
 
 
 def consume_messages():
@@ -93,16 +93,16 @@ def consume_messages():
         consumer_timeout_ms=15000
     )
 
-    print("\n📥 Listening for messages...\n")
+    print("\n Listening for messages...\n")
     for msg in consumer:
         record = decode_avro_message(msg.value)
         if record:
             insert_into_postgres(record)
         else:
-            print("❌ Invalid message")
+            print(" Invalid message")
 
     consumer.close()
-    print("✅ Consumer stopped")
+    print(" Consumer stopped")
 
 
 if __name__ == "__main__":
