@@ -1,0 +1,56 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.egg-info/
+*.lock
+
+# ---- Virtual Environment ----
+venv/
+.env/
+.env.local
+
+# ---- Logs ----
+logs/
+*.log
+
+# ---- Avro Files ----
+*.avro
+
+# ---- Data files ----
+*.csv
+*.json
+data/
+
+# ---- Cache ----
+.cache/
+.cache/*
+*.sqlite3
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- IDE ----
+.vscode/
+.idea/
+
+# ---- Docker ----
+*.pid
+docker-data/
+dbdata/
+
+# ---- Mac/Windows ----
+.DS_Store
+Thumbs.db
+
+# ---- Airflow ----
+dags/__pycache__/
+airflow_logs/
+airflow/logs/
+plugins/__pycache__/
+
+# ---- .env ----
+.env
+*.env

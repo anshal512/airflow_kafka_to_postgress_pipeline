@@ -1,0 +1,5 @@
+kafka-python
+fastavro
+avro-python3
+psycopg2-binary
+python-snappy
